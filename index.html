@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Massaville | Argamassa em Araquari e Joinville - SC</title>
+  <meta name="description" content="Massaville: fábrica de argamassa para reboco e assentamento em Araquari/SC, desde 2010. Só areia e cal, sem aditivos químicos. Entrega com frota própria em Joinville, Araquari, São Francisco do Sul, Jaraguá do Sul e região.">
+  <meta name="keywords" content="argamassa Araquari, argamassa Joinville, argamassa para reboco, argamassa de assentamento, areia, brita, pedra pulmão, FlexRock, Massaville">
+  <meta name="theme-color" content="#1f1a15">
+  <meta name="geo.region" content="BR-SC">
+  <meta name="geo.placename" content="Araquari">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Massaville | Argamassa em Araquari e Joinville - SC">
+  <meta property="og:description" content="Argamassa de areia e cal, sem aditivos químicos. Entrega rápida com frota própria em Joinville, Araquari e região.">
+  <meta property="og:url" content="https://contatogabriel73-art.github.io/massaville/">
+  <meta property="og:image" content="https://contatogabriel73-art.github.io/massaville/assets/previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Prévia: fora do Google para não competir com o site oficial. Apague esta linha ao publicar no domínio da empresa. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Carregamento (sai quando o 1º quadro do vídeo está pronto) -->
+  <div class="loader" id="loader" role="status" aria-label="Carregando">
+    <span class="loader__word">MASSAVILLE</span>
+    <span class="loader__bar"><i id="loaderBar"></i></span>
+  </div>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="topo" id="topo">
+    <div class="topo__in">
+      <a href="#inicio" class="topo__logo" aria-label="Massaville, voltar ao início">
+        <img src="assets/logo-branca.webp" width="180" height="64" alt="Massaville Industrial">
+      </a>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#flexrock">FlexRock</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#cidades">Cidades</a>
+        <a href="#contato">Contato</a>
+        <a href="#" class="btn btn--accent menu__cta" data-wa="Olá, Massaville! Vim pelo site e gostaria de um orçamento.">Solicitar orçamento</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ FILME: vídeo contínuo que avança com a rolagem (estilo do site do café) ============ -->
+    <section class="film" id="inicio" aria-label="Da areia à parede rebocada">
+      <div class="film__pin">
+        <canvas class="film__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+        <div class="beat" data-from="0" data-to=".16">
+          <p class="eyebrow">01 — Areia selecionada</p>
+          <h1 class="beat__title">Soluções em argamassa para construção</h1>
+          <p class="beat__lead">Areia de rios e cavas, classificada por granulometria. Fábrica em Araquari/SC desde 2010.</p>
+          <ul class="beat__tags">
+            <li>Entrega rápida</li><li>Atendimento ágil</li><li>Qualidade garantida</li>
+          </ul>
+          <div class="beat__ctas">
+            <a href="#" class="btn btn--accent btn--lg" data-wa="Olá, Massaville! Vim pelo site e gostaria de solicitar um orçamento.">Solicitar orçamento</a>
+            <a href="#calculadora" class="btn btn--line btn--lg">Calcular material</a>
+          </div>
+        </div>
+        <div class="beat" data-from=".24" data-to=".36">
+          <p class="eyebrow">02 — Cal virgem</p>
+          <h2 class="beat__title">Cal virgem</h2>
+          <p class="beat__lead">Mais trabalhabilidade e elasticidade, menos retração e fissuras depois da secagem.</p>
+        </div>
+        <div class="beat" data-from=".44" data-to=".56">
+          <p class="eyebrow">03 — Água</p>
+          <h2 class="beat__title">Água na medida</h2>
+          <p class="beat__lead">Dissolve a cal e garante uma mistura homogênea com a areia.</p>
+        </div>
+        <div class="beat" data-from=".64" data-to=".76">
+          <p class="eyebrow">04 — Mistura</p>
+          <h2 class="beat__title">Mistura na medida</h2>
+          <p class="beat__lead">Só areia e cal. Sem aditivos químicos.</p>
+          <a href="#produtos" class="btn btn--line">Ver produtos</a>
+        </div>
+        <div class="beat" data-from=".84" data-to="2">
+          <p class="eyebrow">05 — Na sua obra</p>
+          <h2 class="beat__title">Argamassa pronta para sua obra</h2>
+          <p class="beat__lead">Entregue com frota própria em Araquari, Joinville e região.</p>
+          <a href="#" class="btn btn--accent btn--lg" data-wa="Olá, Massaville! Vim pelo site e gostaria de um orçamento.">Solicitar orçamento</a>
+        </div>
+
+        <div class="ftags" id="ftags" aria-hidden="true">
+          <div class="ftag f1"><b>AREIA + CAL</b><small>Nada além disso</small></div>
+          <div class="ftag f2"><b>0 ADITIVOS</b><small>Sem químicos</small></div>
+          <div class="ftag f3"><b>FROTA PRÓPRIA</b><small>Entrega garantida</small></div>
+          <div class="ftag f4"><b>DESDE 2010</b><small>Araquari/SC</small></div>
+        </div>
+
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+            <text><textPath href="#circ">MASSAVILLE • DESDE 2010 • ARAQUARI/SC • </textPath></text>
+          </svg>
+          <svg class="badge__icon" viewBox="0 0 24 24"><path d="M4 18h16M6 18l3-9h6l3 9M9 9l3-5 3 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="scroll-cue" id="scrollHint" aria-hidden="true"><span>Role</span><i></i></div>
+        <div class="film__progress" aria-hidden="true"><i id="filmBar"></i></div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="sec sec--light" id="sobre">
+      <div class="wrap sobre">
+        <div class="sobre__txt reveal">
+          <p class="eyebrow eyebrow--dark">Conheça a Massaville</p>
+          <h2>Argamassa feita em Araquari para as obras do norte catarinense</h2>
+          <p>Fundada em 2010 no bairro Itinga, em Araquari, a Massaville é especializada na fabricação de argamassas para <strong>reboco e assentamento</strong>, atendendo obras residenciais, comerciais e industriais. Também fornecemos areia, brita e outros insumos para a sua obra.</p>
+          <p>Começamos com um galpão pequeno, um caminhão e uma carregadeira. Hoje operamos em galpão novo, com maquinário moderno e frota própria, e somos referência em argamassa na região de Joinville e Araquari.</p>
+        </div>
+        <ol class="linha reveal">
+          <li><b>2010</b><span>Início em Araquari, com um caminhão e uma carregadeira.</span></li>
+          <li><b>2012–13</b><span>Dois caminhões novos e galpão ampliado para 350 m²: produção dobrada.</span></li>
+          <li><b>Hoje</b><span>Galpão novo, maquinário moderno e entrega com frota própria.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section class="sec sec--sand" id="diferenciais">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow eyebrow--dark">Diferenciais</p>
+          <h2>Por que construir com a Massaville</h2>
+        </header>
+        <div class="difs">
+          <article class="dif reveal">
+            <svg class="dif__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42c-9-5-14-12-14-20 0-6 4-12 14-14 10 2 14 8 14 14 0 8-5 15-14 20z"/><path d="M24 40V18m0 8-6-5m6 11 6-5"/></svg>
+            <h3>Sustentabilidade</h3>
+            <p>Nossa argamassa não leva aditivos químicos: apenas areia e cal.</p>
+          </article>
+          <article class="dif reveal">
+            <svg class="dif__ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg>
+            <h3>Experiência</h3>
+            <p>Desde 2010 atendendo obras residenciais, comerciais e industriais.</p>
+          </article>
+          <article class="dif reveal">
+            <svg class="dif__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30V14h24v16M28 20h8l6 6v4H28"/><circle cx="12" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg>
+            <h3>Entrega garantida</h3>
+            <p>Frota própria para entregar com rapidez e segurança.</p>
+          </article>
+        </div>
+        <dl class="numeros reveal">
+          <div><dt><span id="anos">+16</span> anos</dt><dd>no mercado</dd></div>
+          <div><dt>100%</dt><dd>frota própria</dd></div>
+          <div><dt>0</dt><dd>aditivos químicos</dd></div>
+          <div><dt>3</dt><dd>tipos de obra atendidos</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PRODUTOS ============ -->
+    <section class="sec sec--light" id="produtos">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow eyebrow--dark">Produtos</p>
+          <h2>Argamassas e insumos selecionados</h2>
+          <p class="sec__lead">Cada material é selecionado para garantir qualidade, resistência e praticidade na sua obra.</p>
+        </header>
+        <div class="prods">
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--arg-fina" aria-hidden="true"><span class="prod__tag">Argamassa</span></div>
+            <div class="prod__body">
+              <h3>Argamassa Fina</h3>
+              <p>Para acabamentos internos: superfície lisa e uniforme em paredes e tetos.</p>
+              <a href="#" class="btn btn--accent" data-produto="Argamassa Fina">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--arg-media" aria-hidden="true"><span class="prod__tag">Argamassa</span></div>
+            <div class="prod__body">
+              <h3>Argamassa Média</h3>
+              <p>Para áreas externas e internas que pedem mais resistência e durabilidade.</p>
+              <a href="#" class="btn btn--accent" data-produto="Argamassa Média">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--areia-rio" aria-hidden="true"><span class="prod__tag">Areia</span></div>
+            <div class="prod__body">
+              <h3>Areia de Rio Grossa</h3>
+              <p>Para aplicações estruturais, como chapisco e contrapiso.</p>
+              <a href="#" class="btn btn--accent" data-produto="Areia de Rio Grossa">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--areia-cava" aria-hidden="true"><span class="prod__tag">Areia</span></div>
+            <div class="prod__body">
+              <h3>Areia de Cava PM Média e Fina</h3>
+              <p><b>Média:</b> revestimentos externos e assentamento de alvenaria. <b>Fina:</b> acabamentos internos com textura uniforme.</p>
+              <a href="#" class="btn btn--accent" data-produto="Areia de Cava PM (Média ou Fina)">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--britado" aria-hidden="true"><span class="prod__tag">Agregado</span></div>
+            <div class="prod__body">
+              <h3>Britado</h3>
+              <p>Agregado para concreto e chapisco: mais resistência estrutural e um concreto compacto e durável.</p>
+              <a href="#" class="btn btn--accent" data-produto="Britado">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--brita" aria-hidden="true"><span class="prod__tag">Agregado</span></div>
+            <div class="prod__body">
+              <h3>Britas</h3>
+              <p>Resistência estrutural para concreto e chapisco.</p>
+              <p class="prod__nota">Disponível em cargas acima de 4 m³.</p>
+              <a href="#" class="btn btn--accent" data-produto="Britas">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--po" aria-hidden="true"><span class="prod__tag">Agregado</span></div>
+            <div class="prod__body">
+              <h3>Pó de brita</h3>
+              <p>Para revestimentos, assentamento de alvenaria e acabamentos.</p>
+              <p class="prod__nota">Disponível em cargas acima de 4 m³.</p>
+              <a href="#" class="btn btn--accent" data-produto="Pó de brita">Fazer orçamento</a>
+            </div>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__tex tex tex--pedra" aria-hidden="true"><span class="prod__tag">Pedra</span></div>
+            <div class="prod__body">
+              <h3>Pedra pulmão</h3>
+              <p>Base sólida e segura para fundações e paredes.</p>
+              <p class="prod__nota">Disponível em cargas acima de 4 m³.</p>
+              <a href="#" class="btn btn--accent" data-produto="Pedra pulmão">Fazer orçamento</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA CTA ============ -->
+    <section class="faixa">
+      <div class="wrap faixa__in reveal">
+        <h2>Construa com qualidade e agilidade</h2>
+        <p>Peça seu orçamento e receba argamassa e insumos na obra, com frota própria.</p>
+        <a href="#" class="btn btn--dark btn--lg" data-wa="Olá, Massaville! Quero falar com a equipe sobre um orçamento.">Falar com a equipe</a>
+      </div>
+    </section>
+
+    <!-- ============ FLEXROCK ============ -->
+    <section class="sec sec--dark" id="flexrock">
+      <div class="wrap flex">
+        <div class="flex__txt reveal">
+          <p class="eyebrow">Linha FlexRock</p>
+          <h2>Revestimento em rocha natural que protege a fachada por muitos anos</h2>
+          <p>Rochas naturais, resinas orgânicas e fibras flexíveis, sem pigmentos, corantes ou cimento. Um revestimento monolítico e <strong>impermeável</strong>, resistente a <strong>raios UV, maresia e chuva ácida</strong>. Ideal para fachadas, muros e interiores que não admitem retrabalho.</p>
+          <ul class="flex__bens">
+            <li>Impermeável e hidrorrepelente</li>
+            <li>Proteção contra raios UV</li>
+            <li>Resistente à maresia</li>
+            <li>Barreira contra chuva ácida</li>
+            <li>Resistente ao fogo</li>
+            <li>Isolamento térmico e acústico</li>
+          </ul>
+          <a href="#" class="btn btn--accent btn--lg" data-wa="Olá, Massaville! Quero saber mais sobre a linha FlexRock.">Falar sobre a FlexRock</a>
+        </div>
+        <div class="flex__aca reveal">
+          <p class="flex__acatit">Cinco acabamentos. Cores naturais da rocha.</p>
+          <ul class="acab">
+            <li><span class="acab__sw acab--egipcio"></span><b>Egípcio</b><small>Texturizado liso, fácil de limpar</small></li>
+            <li><span class="acab__sw acab--parisiense"></span><b>Parisiense</b><small>Flocos pequenos, aspecto delicado</small></li>
+            <li><span class="acab__sw acab--grego"></span><b>Grego</b><small>Flocos médios, sofisticado</small></li>
+            <li><span class="acab__sw acab--romano"></span><b>Romano</b><small>Flocos grandes, visual rústico</small></li>
+            <li><span class="acab__sw acab--turco"></span><b>Turco</b><small>Liso, aplicado com desempenadeira</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALCULADORA ============ -->
+    <section class="sec sec--sand" id="calculadora">
+      <div class="wrap calc">
+        <header class="calc__head reveal">
+          <p class="eyebrow eyebrow--dark">Calculadora de material</p>
+          <h2>Quanto de argamassa sua obra precisa?</h2>
+          <p class="sec__lead">Escolha o serviço, informe a área e a espessura. A estimativa sai em metros cúbicos (m³), pronta para mandar pelo WhatsApp.</p>
+        </header>
+
+        <form class="calc__box reveal" id="calcForm" novalidate>
+          <fieldset class="seg">
+            <legend>Tipo de serviço</legend>
+            <div class="seg__opts">
+              <label><input type="radio" name="servico" value="reboco" checked><span>Reboco</span></label>
+              <label><input type="radio" name="servico" value="assentamento"><span>Assentamento</span></label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="area">Área (m²)</label>
+            <input id="area" name="area" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 120">
+          </div>
+          <div class="campo">
+            <label for="esp" id="espLabel">Espessura do reboco (cm)</label>
+            <input id="esp" name="esp" type="text" inputmode="decimal" autocomplete="off">
+          </div>
+          <div class="campo campo--full">
+            <label for="produto">Produto (opcional)</label>
+            <select id="produto" name="produto">
+              <option value="">Ainda não sei, quero orientação</option>
+              <option>Argamassa Fina</option>
+              <option>Argamassa Média</option>
+            </select>
+          </div>
+
+          <output class="calc__res" id="calcRes" for="area esp" aria-live="polite">
+            <span class="calc__label">Estimativa</span>
+            <strong id="calcValor">—</strong>
+            <small id="calcDetalhe">Preencha a área para calcular.</small>
+          </output>
+
+          <p class="aviso"><b>Estimativa.</b> Confirme a quantidade com nossa equipe.</p>
+
+          <a href="#" class="btn btn--wa btn--lg btn--block" id="calcWa" aria-disabled="true">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.4z"/></svg>
+            Enviar pelo WhatsApp
+          </a>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ CIDADES ============ -->
+    <section class="sec sec--light" id="cidades">
+      <div class="wrap cid">
+        <div class="cid__txt reveal">
+          <p class="eyebrow eyebrow--dark">Cidades atendidas</p>
+          <h2>Saímos de Araquari e entregamos em toda a região</h2>
+          <p class="sec__lead">Frota própria levando argamassa e insumos até a sua obra.</p>
+          <ul class="chips" id="cidList">
+            <li><button type="button" class="chip" data-lat="-26.37033" data-lng="-48.7211" data-lado="right">Araquari</button></li>
+            <li><button type="button" class="chip" data-lat="-26.30449" data-lng="-48.84867" data-lado="left">Joinville</button></li>
+            <li><button type="button" class="chip" data-lat="-26.24951" data-lng="-48.63081" data-lado="left">São Francisco do Sul</button></li>
+            <li><button type="button" class="chip" data-lat="-26.45984" data-lng="-48.60615" data-lado="bottom">Barra do Sul</button></li>
+            <li><button type="button" class="chip" data-lat="-26.47448" data-lng="-48.99812" data-lado="top">Guaramirim</button></li>
+            <li><button type="button" class="chip" data-lat="-26.48974" data-lng="-49.07781" data-lado="bottom">Jaraguá do Sul</button></li>
+            <li><button type="button" class="chip" data-lat="-26.56729" data-lng="-48.68725" data-lado="left">Barra do Itapocu</button></li>
+            <li><button type="button" class="chip" data-lat="-26.63382" data-lng="-48.6835" data-lado="left">Barra Velha</button></li>
+            <li><button type="button" class="chip" data-lat="-26.76389" data-lng="-48.67167" data-lado="left">Piçarras</button></li>
+          </ul>
+          <p class="cid__mais">Sua cidade não está na lista? <a href="#" data-wa="Olá, Massaville! Vocês entregam na minha cidade? Sou de: ">Pergunte pelo WhatsApp</a>.</p>
+        </div>
+
+        <figure class="mapa reveal">
+          <div class="mapa__box" id="mapa" role="region" aria-label="Mapa com a fábrica da Massaville e as cidades atendidas">
+            <p class="mapa__aviso">Carregando mapa…</p>
+          </div>
+          <figcaption class="mapa__rota">
+            <span><b>Fábrica Massaville</b><span class="mapa__end">Rua Etel, 178, Itinga, Araquari/SC</span></span>
+            <span class="mapa__btns">
+              <a class="btn btn--dark" id="rotaGoogle" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Etel+178+Itinga+Araquari+SC" target="_blank" rel="noopener">Como chegar</a>
+              <a class="btn btn--waze" id="rotaWaze" href="https://waze.com/ul?q=Rua+Etel+178+Itinga+Araquari+SC&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="sec sec--dark" id="contato">
+      <div class="wrap contato">
+        <div class="contato__info reveal">
+          <p class="eyebrow">Contato</p>
+          <h2>Fale com a Massaville</h2>
+          <ul class="contato__lista">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><b>Endereço</b><span id="endTxt">Rua Etel, 178, Itinga, Araquari/SC, CEP 89245-000</span>
+              <a id="mapsLink" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Etel+178+Itinga+Araquari+SC" target="_blank" rel="noopener">Ver no Google Maps</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+              <div><b>Telefone</b><a id="telLink" href="#">(47) 0000-0000</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" class="fill"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>
+              <div><b>WhatsApp</b><a id="waTxt" href="#" data-wa="Olá, Massaville! Vim pelo site.">(47) 00000-0000</a></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contato__form reveal" id="contatoForm">
+          <h3>Mande sua mensagem pelo WhatsApp</h3>
+          <div class="campo"><label for="cNome">Nome</label><input id="cNome" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="cCidade">Cidade da obra</label><input id="cCidade" name="cidade" autocomplete="address-level2"></div>
+          <div class="campo"><label for="cMsg">Mensagem</label><textarea id="cMsg" name="msg" rows="4" required placeholder="O que você precisa para a sua obra?"></textarea></div>
+          <button class="btn btn--accent btn--lg btn--block" type="submit">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <img src="assets/logo-branca.webp" width="160" height="57" alt="Massaville Industrial" loading="lazy">
+      <nav aria-label="Rodapé">
+        <a href="#sobre">Sobre</a><a href="#produtos">Produtos</a><a href="#flexrock">FlexRock</a>
+        <a href="#calculadora">Calculadora</a><a href="#cidades">Cidades</a><a href="#contato">Contato</a>
+      </nav>
+      <p>Rua Etel, 178, Itinga, Araquari/SC · CEP 89245-000</p>
+      <p class="rodape__copy">© 2026 Massaville</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a href="#" class="wa-float" id="waFloat" aria-label="Falar no WhatsApp" data-wa="">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script type="application/ld+json" id="ldjson">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Massaville",
+    "description": "Fábrica de argamassa para reboco e assentamento em Araquari/SC. Areia, brita e insumos para construção.",
+    "foundingDate": "2010",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Etel, 178, Itinga",
+      "addressLocality": "Araquari",
+      "addressRegion": "SC",
+      "postalCode": "89245-000",
+      "addressCountry": "BR"
+    },
+    "areaServed": ["Joinville","Araquari","São Francisco do Sul","Balneário Barra do Sul","Guaramirim","Jaraguá do Sul","Barra do Itapocu","Barra Velha","Balneário Piçarras"]
+  }
+  </script>
+</body>
+</html>
