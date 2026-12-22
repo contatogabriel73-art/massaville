@@ -83,7 +83,7 @@
   /* ---------------- FILME: vídeo contínuo controlado pela rolagem (estilo do site do café) ---------------- */
   var film = $('#inicio'), canvas = $('#heroCanvas'), ctx = canvas.getContext('2d');
   var beats = $$('.beat', film), ftags = $('#ftags'), filmBar = $('#filmBar'), hint = $('#scrollHint');
-  var loader = $('#loader'), pin = $('.film__pin', film), passos = $('#passos'), passosLi = $$('li', passos);
+  var loader = $('#loader'), pin = $('.film__pin', film);
   var NE = 5;                                   // 5 clipes: areia, cal, água, mistura, argamassa
   if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
   var unit = (window.CSS && CSS.supports && CSS.supports('height', '1svh')) ? 'svh' : 'vh';
@@ -121,7 +121,7 @@
 
   var FR = null, set = null, count = 0, limites = [], imgs = [], loadedFlags = null;
   var mobile = window.matchMedia('(max-width: 767px)').matches;
-  var estatico = false, filmP = 0, desenhado = '', bgColor = '#2a2018';
+  var estatico = false, filmP = 0, topos = [], desenhado = '', bgColor = '#2a2018';
   var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
 
   // Celular lento, economia de dados ou "reduzir movimento": imagem estática no lugar da animação
@@ -138,19 +138,9 @@
 
   function frameSrc(i) { return set.dir + 'f_' + String(i + 1).padStart(4, '0') + '.' + (FR.ext || 'webp'); }
 
-  // CELULAR: câmera parada. Os 5 clipes são contínuos (o fim de um é o começo do outro), então
-  // a mistura acontece sempre no mesmo lugar da tela e cada etapa ocupa um trecho igual da rolagem.
-  var FIM_CEL = .94;                                      // depois disso a parede pronta fica parada na tela
-  var ATRASO = [0, 4, 3, 6, 10];                          // quadros até a ação da etapa aparecer no clipe
   function celular() { return innerWidth <= 899; }
-  function etapaCelular(p) { return clamp(Math.floor(p / FIM_CEL * NE), 0, NE - 1); }
-  function frameCelular(p) {
-    var i = etapaCelular(p), t = clamp(p / FIM_CEL * NE - i, 0, 1);
-    var a = limites[i] + ATRASO[i], b = i === NE - 1 ? count - 1 : limites[i + 1] + ATRASO[i + 1];
-    return a + t * (b - a);
-  }
 
-  // COMPUTADOR: a câmera desce de cena em cena: cada etapa fica embaixo da anterior.
+  // A câmera desce de cena em cena: cada etapa fica embaixo da anterior.
   // camera() devolve a posição de 0 (areia) a 4 (parede): anda devagar enquanto o texto
   // está na tela e desce mais rápido no intervalo entre uma etapa e outra.
   function camera(p) {
@@ -193,29 +183,43 @@
   function sizeFilm() {
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
+    topos = beats.map(function (b) { return b.offsetTop / (canvas.clientHeight || 1); });
     desenhado = ''; drawFilm();
   }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeFilm(); });
 
   // Tamanho das cenas: no computador cobrem a tela (objeto à direita, texto à esquerda);
   // no celular a ação fica em cima e o texto embaixo.
   function layout(img) {
     var cw = canvas.width, ch = canvas.height, wide = cw / ch > 1.1;
     var iw = img.naturalWidth, ih = img.naturalHeight;
-    if (!wide && celular()) {                             // vídeo em cima, terminando na linha das etapas
-      var base = passos.offsetTop / canvas.clientHeight * ch;
-      var hc = Math.max(base, cw * ih / iw), wc = hc * iw / ih;
-      return { x: clamp(cw / 2 - wc * (iw > ih ? .587 : .5), cw - wc, 0), y: base - hc, w: wc, h: hc, passo: 0, cw: cw, ch: ch, wide: false, base: base };
+    if (!wide && celular()) {
+      // Celular: cada cena termina logo abaixo do começo do seu texto; a parede final cobre a tela toda
+      var cenas = [], mundo = 0;
+      for (var k = 0; k < NE; k++) {
+        var fim = k === NE - 1 ? ch : topos[k] * ch + ch * .05, hc = Math.max(fim, cw * ih / iw), wc = hc * iw / ih;
+        cenas.push({ x: clamp(cw / 2 - wc * (iw > ih ? .587 : .5), cw - wc, 0), y: fim - hc, w: wc, h: hc, mundo: mundo });
+        mundo += hc * .84;
+      }
+      return { cenas: cenas, cw: cw, ch: ch, wide: false };
     }
     var h = wide ? Math.max(ch * 1.2, cw * ih / iw) : Math.max(ch * .8, cw * ih / iw);
     var w = h * iw / ih, foco = wide ? (celular() ? .75 : .62) : .5;
     return { x: clamp(cw * foco - w / 2, cw - w, 0), y: wide ? (ch - h) / 2 : 0, w: w, h: h, passo: h * .84, cw: cw, ch: ch, wide: wide };
   }
   // Véu na cor da página atrás do texto, para ele ficar legível
-  function veu(L) {
-    if (L.base) {                                         // celular: só dissolve a borda de baixo do vídeo
-      var b = ctx.createLinearGradient(0, L.base, 0, L.base - L.h * .16);
-      b.addColorStop(0, bgColor); b.addColorStop(1, bgColor.replace('rgb(', 'rgba(').replace(')', ',0)'));
-      ctx.fillStyle = b; ctx.fillRect(0, L.base - L.h * .16, L.cw, L.h * .16 + 1);
+  function entre(cam, f) {                                // valor intermediário entre a cena atual e a próxima
+    var i = Math.min(NE - 2, Math.floor(cam)), t = cam - i;
+    return f(i) * (1 - t) + f(i + 1) * t;
+  }
+  function camY(L, cam) { return entre(cam, function (i) { return L.cenas[i].mundo - L.cenas[i].y; }); }
+  function veu(L, cam) {
+    if (L.cenas) {                                        // celular: escurece só atrás do texto, o resto do vídeo fica limpo
+      var tt = entre(cam, function (i) { return topos[i] * L.ch; }), ini = tt - L.ch * .07;
+      var cor = function (a) { return bgColor.replace('rgb(', 'rgba(').replace(')', ',' + a + ')'); };
+      var g = ctx.createLinearGradient(0, ini, 0, L.ch), q = (tt - ini) / (L.ch - ini);
+      g.addColorStop(0, cor(0)); g.addColorStop(q, cor(.72)); g.addColorStop(Math.min(1, q + .25), cor(.9)); g.addColorStop(1, cor(1));
+      ctx.fillStyle = g; ctx.fillRect(0, ini, L.cw, L.ch - ini);
       return;
     }
     var meia = bgColor.replace('rgb(', 'rgba(').replace(')', ',.55)'), zero = bgColor.replace('rgb(', 'rgba(').replace(')', ',0)');
@@ -256,24 +260,23 @@
     if (base < 0) return;
     var L = layout(imgs[base]);
     ctx.fillStyle = bgColor; ctx.fillRect(0, 0, L.cw, L.ch);
-    if (estatico) pintaCena(ctx, L, L.y, count - 1);
-    else if (celular()) pintaCena(ctx, L, L.y, frameCelular(filmP));
+    if (estatico) pintaCena(ctx, L.cenas ? L.cenas[NE - 1] : L, L.cenas ? L.cenas[NE - 1].y : L.y, count - 1);
     else {
       var cam = camera(filmP), de = Math.max(0, Math.floor(cam) - 1), ate = Math.min(NE - 1, Math.ceil(cam) + 1);
       if (folha.width !== L.cw || folha.height !== L.ch) { folha.width = L.cw; folha.height = L.ch; }
       for (var i = de; i <= ate; i++) {
-        var y = L.y + (i - cam) * L.passo;
-        if (y >= L.ch || y + L.h <= 0) continue;
-        if (i === 0) { pintaCena(ctx, L, y, frameDaCena(i, filmP)); continue; }
+        var K = L.cenas ? L.cenas[i] : L, y = L.cenas ? K.mundo - camY(L, cam) : L.y + (i - cam) * L.passo;
+        if (y >= L.ch || y + K.h <= 0) continue;
+        if (i === 0) { pintaCena(ctx, K, y, frameDaCena(i, filmP)); continue; }
         fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, L.cw, L.ch);
-        if (!pintaCena(fx, L, y, frameDaCena(i, filmP))) continue;
-        var m = fx.createLinearGradient(0, y, 0, y + L.h * .155);
+        if (!pintaCena(fx, K, y, frameDaCena(i, filmP))) continue;
+        var m = fx.createLinearGradient(0, y, 0, y + K.h * .155);
         m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(.5, 'rgba(0,0,0,.55)'); m.addColorStop(1, '#000');
         fx.globalCompositeOperation = 'destination-in'; fx.fillStyle = m; fx.fillRect(0, 0, L.cw, L.ch);
         ctx.drawImage(folha, 0, 0);
       }
     }
-    veu(L);
+    veu(L, estatico ? NE - 1 : camera(filmP));
     desenhado = key;
   }
 
@@ -290,11 +293,7 @@
     filmP = total > 0 ? clamp(-film.getBoundingClientRect().top / total, 0, 1) : 0;
     filmBar.style.transform = 'scaleX(' + filmP + ')';
     if (hint) hint.style.opacity = scrollY > 40 ? 0 : 1;
-    var cel = celular(), etapa = etapaCelular(filmP);
-    if (cel) passosLi.forEach(function (li, i) {
-      li.classList.toggle('on', i === etapa);
-      li.firstChild.style.setProperty('--p', clamp(filmP / FIM_CEL * NE - i, 0, 1));
-    });
+    var cel = celular(), etapa = Math.min(NE - 1, Math.floor(filmP * NE));
     beats.forEach(function (b, i) {
       if (cel) {                                          // um texto por vez, trocado pelo CSS
         b.style.opacity = b.style.transform = '';
