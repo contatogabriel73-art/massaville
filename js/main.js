@@ -83,7 +83,7 @@
   /* ---------------- FILME: vídeo contínuo controlado pela rolagem (estilo do site do café) ---------------- */
   var film = $('#inicio'), canvas = $('#heroCanvas'), ctx = canvas.getContext('2d');
   var beats = $$('.beat', film), ftags = $('#ftags'), filmBar = $('#filmBar'), hint = $('#scrollHint');
-  var loader = $('#loader');
+  var loader = $('#loader'), pin = $('.film__pin', film), passos = $('#passos'), passosLi = $$('li', passos);
   var NE = 5;                                   // 5 clipes: areia, cal, água, mistura, argamassa
   if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
   var unit = (window.CSS && CSS.supports && CSS.supports('height', '1svh')) ? 'svh' : 'vh';
@@ -138,7 +138,19 @@
 
   function frameSrc(i) { return set.dir + 'f_' + String(i + 1).padStart(4, '0') + '.' + (FR.ext || 'webp'); }
 
-  // A câmera desce de cena em cena: cada etapa fica embaixo da anterior.
+  // CELULAR: câmera parada. Os 5 clipes são contínuos (o fim de um é o começo do outro), então
+  // a mistura acontece sempre no mesmo lugar da tela e cada etapa ocupa um trecho igual da rolagem.
+  var FIM_CEL = .94;                                      // depois disso a parede pronta fica parada na tela
+  var ATRASO = [0, 4, 3, 6, 10];                          // quadros até a ação da etapa aparecer no clipe
+  function celular() { return innerWidth <= 899; }
+  function etapaCelular(p) { return clamp(Math.floor(p / FIM_CEL * NE), 0, NE - 1); }
+  function frameCelular(p) {
+    var i = etapaCelular(p), t = clamp(p / FIM_CEL * NE - i, 0, 1);
+    var a = limites[i] + ATRASO[i], b = i === NE - 1 ? count - 1 : limites[i + 1] + ATRASO[i + 1];
+    return a + t * (b - a);
+  }
+
+  // COMPUTADOR: a câmera desce de cena em cena: cada etapa fica embaixo da anterior.
   // camera() devolve a posição de 0 (areia) a 4 (parede): anda devagar enquanto o texto
   // está na tela e desce mais rápido no intervalo entre uma etapa e outra.
   function camera(p) {
@@ -189,12 +201,23 @@
   function layout(img) {
     var cw = canvas.width, ch = canvas.height, wide = cw / ch > 1.1;
     var iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!wide && celular()) {                             // vídeo em cima, terminando na linha das etapas
+      var base = passos.offsetTop / canvas.clientHeight * ch;
+      var hc = Math.max(base, cw * ih / iw), wc = hc * iw / ih;
+      return { x: clamp(cw / 2 - wc * (iw > ih ? .587 : .5), cw - wc, 0), y: base - hc, w: wc, h: hc, passo: 0, cw: cw, ch: ch, wide: false, base: base };
+    }
     var h = wide ? Math.max(ch * 1.2, cw * ih / iw) : Math.max(ch * .8, cw * ih / iw);
-    var w = h * iw / ih, foco = wide ? .62 : .5;
+    var w = h * iw / ih, foco = wide ? (celular() ? .75 : .62) : .5;
     return { x: clamp(cw * foco - w / 2, cw - w, 0), y: wide ? (ch - h) / 2 : 0, w: w, h: h, passo: h * .84, cw: cw, ch: ch, wide: wide };
   }
   // Véu na cor da página atrás do texto, para ele ficar legível
   function veu(L) {
+    if (L.base) {                                         // celular: só dissolve a borda de baixo do vídeo
+      var b = ctx.createLinearGradient(0, L.base, 0, L.base - L.h * .16);
+      b.addColorStop(0, bgColor); b.addColorStop(1, bgColor.replace('rgb(', 'rgba(').replace(')', ',0)'));
+      ctx.fillStyle = b; ctx.fillRect(0, L.base - L.h * .16, L.cw, L.h * .16 + 1);
+      return;
+    }
     var meia = bgColor.replace('rgb(', 'rgba(').replace(')', ',.55)'), zero = bgColor.replace('rgb(', 'rgba(').replace(')', ',0)');
     var v = L.wide ? ctx.createLinearGradient(0, 0, L.cw * .55, 0) : ctx.createLinearGradient(0, L.ch, 0, L.ch * .36);
     v.addColorStop(0, bgColor); v.addColorStop(.45, L.wide ? meia : bgColor.replace('rgb(', 'rgba(').replace(')', ',.86)')); v.addColorStop(1, zero);
@@ -234,6 +257,7 @@
     var L = layout(imgs[base]);
     ctx.fillStyle = bgColor; ctx.fillRect(0, 0, L.cw, L.ch);
     if (estatico) pintaCena(ctx, L, L.y, count - 1);
+    else if (celular()) pintaCena(ctx, L, L.y, frameCelular(filmP));
     else {
       var cam = camera(filmP), de = Math.max(0, Math.floor(cam) - 1), ate = Math.min(NE - 1, Math.ceil(cam) + 1);
       if (folha.width !== L.cw || folha.height !== L.ch) { folha.width = L.cw; folha.height = L.ch; }
@@ -262,20 +286,31 @@
     return 1;
   }
   function updateFilm() {
-    var total = film.offsetHeight - innerHeight;
+    var total = film.offsetHeight - pin.offsetHeight;     // altura fixa: a barra do navegador não faz o vídeo pular
     filmP = total > 0 ? clamp(-film.getBoundingClientRect().top / total, 0, 1) : 0;
     filmBar.style.transform = 'scaleX(' + filmP + ')';
     if (hint) hint.style.opacity = scrollY > 40 ? 0 : 1;
-    var desk = innerWidth > 899;
+    var cel = celular(), etapa = etapaCelular(filmP);
+    if (cel) passosLi.forEach(function (li, i) {
+      li.classList.toggle('on', i === etapa);
+      li.firstChild.style.setProperty('--p', clamp(filmP / FIM_CEL * NE - i, 0, 1));
+    });
     beats.forEach(function (b, i) {
+      if (cel) {                                          // um texto por vez, trocado pelo CSS
+        b.style.opacity = b.style.transform = '';
+        b.classList.toggle('on', i === etapa);
+        b.setAttribute('aria-hidden', String(i !== etapa));
+        return;
+      }
       var from = +b.dataset.from, to = +b.dataset.to;
       var al = i === 0 && filmP <= from ? 1 : beatAlpha(filmP, from, to);
       b.style.opacity = al;
-      b.style.transform = 'translateY(calc(' + (desk ? '-46%' : '0px') + ' + ' + ((filmP > to ? -1 : 1) * (1 - al) * 70) + 'px))';
+      b.style.transform = 'translateY(calc(-46% + ' + ((filmP > to ? -1 : 1) * (1 - al) * 70) + 'px))';
       b.classList.toggle('on', al > .5);
       b.setAttribute('aria-hidden', String(al <= .5));
     });
     ftags.classList.toggle('in', filmP > .86);
+    document.body.classList.toggle('no-filme', film.getBoundingClientRect().bottom > innerHeight * .6);
     topo.classList.toggle('is-solid', film.getBoundingClientRect().bottom < 80 || menu.classList.contains('is-open'));
   }
 

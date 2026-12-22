@@ -59,7 +59,7 @@ window.MASSAVILLE_CONFIG = {
 
   /* ---------------- ANIMAÇÃO DO TOPO ----------------
      Os textos de cada fase ficam no index.html (seção "FILME").
-     Altura da seção animada, em telas. 0 = padrão (6 no computador, 5,2 no celular).
+     Altura da seção animada, em telas. 0 = padrão (6 no computador, 5 no celular).
      Maior = animação mais lenta. */
   alturaAnimacaoTelas: 0
 };
